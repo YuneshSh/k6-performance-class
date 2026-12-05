@@ -7,8 +7,8 @@
 | Time | On screen | Narration |
 |------|-----------|-----------|
 | 0:00 | Title card: **Reading results** | The average response time lies. Let us prove it. |
-| 0:12 | percentiles.ts: 1 in 20 requests takes 1 second | Here, most requests take 50 milliseconds and one in twenty takes a full second. |
-| 0:24 | Summary line: avg 113 ms, med 51, p90 55, p95 1000 | The average says 113. No request took 113. The median says 50. The p95 says one second. |
+| 0:12 | percentiles.ts: 2 in 25 requests take 1 second | Here, most requests take 50 milliseconds and two in every twenty-five take a full second. |
+| 0:24 | Summary line: avg 127 ms, med 51, p90 52, p95 1 s | The average says 127. No request took 127. The median says 51. The p95 says one second. |
 | 0:36 | Animation: 100 dots sorted, the 95th highlighted | p95 means 95 percent of requests were this fast or faster. The other 5 percent: slower. |
 | 0:48 | Animation: one user clicking 20 times | A user who clicks twenty times will almost surely hit that slow one. That is why we report the tail. |
 | 1:00 | custom-summary.ts: handleSummary writing files | handleSummary saves results as JSON or Markdown, for CI, a ticket or a dashboard. |

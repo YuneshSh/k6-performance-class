@@ -242,7 +242,7 @@ Stops the test as soon as the threshold fails, instead of running to the end. Us
 95% of requests took 300 ms or less, and 5% took longer. It describes what almost every user experiences, and unlike the average it is not pulled around by a few extreme values.
 
 **Why not use the average response time?**
-Response times are skewed: most are fast, a few are very slow. The average sits somewhere in between and describes no real request. In lesson 04 the average is 113 ms while 95% of requests take 50 ms and 5% take a full second.
+Response times are skewed: most are fast, a few are very slow. The average sits somewhere in between and describes no real request. In lesson 04 the average is about 126 ms, while 92% of requests take 50 ms and 8% take a full second.
 
 **Why does p99 matter if it is only 1% of requests?**
 A page makes many requests, and a user makes many clicks, so most users hit the p99 sometimes. The slowest requests are often your most valuable users (big carts, long histories). And the tail is where queues and timeouts first show up.
