@@ -4,6 +4,7 @@
 //   K6_BROWSER_HEADLESS=false k6 run lessons/13-browser/browser-test.ts   (watch it)
 //
 // Needs Chrome or Chromium installed (k6 finds it; or set K6_BROWSER_EXECUTABLE_PATH).
+// Chrome crashes at start on Linux CI ("signal: aborted")? Set K6_BROWSER_ARGS=no-sandbox.
 // No Chrome? Use the image with a browser:
 //   docker run --rm -i --network host grafana/k6:2.4.0-with-browser run - < lessons/13-browser/browser-test.ts
 //
