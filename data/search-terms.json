@@ -1,0 +1,10 @@
+[
+  { "term": "book", "expectAtLeast": 1 },
+  { "term": "usb", "expectAtLeast": 1 },
+  { "term": "mug", "expectAtLeast": 1 },
+  { "term": "shirt", "expectAtLeast": 1 },
+  { "term": "lamp", "expectAtLeast": 1 },
+  { "term": "keyboard", "expectAtLeast": 1 },
+  { "term": "jacket", "expectAtLeast": 1 },
+  { "term": "nothing-matches-this", "expectAtLeast": 0 }
+]

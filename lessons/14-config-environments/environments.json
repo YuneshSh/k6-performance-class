@@ -1,0 +1,6 @@
+{
+  "local":   { "baseUrl": "http://localhost:3333", "vus": 10, "duration": "20s", "p95Ms": 300 },
+  "docker":  { "baseUrl": "http://api:3333",       "vus": 10, "duration": "20s", "p95Ms": 300 },
+  "ci":      { "baseUrl": "http://localhost:3333", "vus": 5,  "duration": "15s", "p95Ms": 500 },
+  "staging": { "baseUrl": "https://staging.grow-shop.example", "vus": 50, "duration": "10m", "p95Ms": 400 }
+}

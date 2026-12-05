@@ -1,0 +1,71 @@
+# The whole lab in one command:   docker compose up -d
+#
+#   api         the demo shop         http://localhost:3333
+#   prometheus  stores the metrics    http://localhost:9090
+#   grafana     live dashboards       http://localhost:3000   (no login needed)
+#
+# k6 runs on your machine and sends its metrics to Prometheus (lesson 12):
+#   ./scripts/k6-grafana.sh lessons/12-dashboards/live-dashboard.ts
+# or, without installing k6, in a container:
+#   docker compose run --rm k6 run lessons/12-dashboards/live-dashboard.ts
+services:
+  api:
+    build: ./demo-api
+    ports:
+      - "3333:3333"
+    environment:
+      FLAKY_RATE: "0.02"
+      RATE_LIMIT: "10"
+      REPORT_POOL_SIZE: "2"
+      ORDER_SCAN_MS: "0.2"
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-otlp-receiver          # k6 pushes metrics here with OpenTelemetry
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:13.0.14
+    ports:
+      - "3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/k6-load-test.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+  # Optional: k6 in a container (docker compose run --rm k6 run <script>)
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: ["k6"]                         # not started by "docker compose up"
+    working_dir: /work
+    volumes:
+      - ./:/work
+    environment:
+      BASE_URL: http://api:3333
+      K6_NO_USAGE_REPORT: "true"
+      K6_OUT: opentelemetry
+      K6_OTEL_METRIC_PREFIX: k6_
+      K6_OTEL_SERVICE_NAME: k6
+      K6_OTEL_EXPORTER_PROTOCOL: http/protobuf
+      K6_OTEL_HTTP_EXPORTER_INSECURE: "true"
+      K6_OTEL_HTTP_EXPORTER_ENDPOINT: prometheus:9090
+      K6_OTEL_HTTP_EXPORTER_URL_PATH: /api/v1/otlp/v1/metrics
+      K6_OTEL_EXPORT_INTERVAL: 5s
+      K6_OTEL_FLUSH_INTERVAL: 5s
+    depends_on:
+      - api
+      - prometheus

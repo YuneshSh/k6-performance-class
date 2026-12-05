@@ -1,0 +1,16 @@
+{
+  // k6 runs .ts files directly (it strips the types with esbuild).
+  // tsc is only used to type-check the lessons: `npm run typecheck`.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],          // DOM: for page.evaluate() code in lesson 13
+    "types": ["k6"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true, // k6 needs the .ts extension in imports
+    "skipLibCheck": true
+  },
+  "include": ["lib/**/*.ts", "lessons/**/*.ts"]
+}

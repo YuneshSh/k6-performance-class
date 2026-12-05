@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grow Shop</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Grow Shop</h1>
+    <span id="who">Not logged in</span>
+    <span>Cart: <strong id="cart-count">0</strong></span>
+  </header>
+
+  <main>
+    <section id="login-section">
+      <h2>Log in</h2>
+      <form id="login-form">
+        <label>Username <input id="username" name="username" autocomplete="username"></label>
+        <label>Password <input id="password" name="password" type="password" autocomplete="current-password"></label>
+        <button id="login-button" type="submit">Log in</button>
+      </form>
+      <p id="login-error" role="alert"></p>
+    </section>
+
+    <section>
+      <h2>Products</h2>
+      <input id="search" placeholder="Search products">
+      <ul id="products" aria-busy="true"></ul>
+    </section>
+
+    <section id="cart-section">
+      <button id="checkout" disabled>Checkout</button>
+      <p id="order-status" role="status"></p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

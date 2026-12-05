@@ -1,0 +1,12 @@
+{
+  "name": "grow-shop-demo-api",
+  "private": true,
+  "description": "The demo API the k6 lessons load test. No dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "k6-performance-class",
+  "private": true,
+  "description": "Performance testing with k6: runnable TypeScript lessons against a safe demo API.",
+  "scripts": {
+    "api": "node demo-api/server.js",
+    "typecheck": "tsc --noEmit",
+    "lessons": "bash scripts/run-lessons.sh"
+  },
+  "devDependencies": {
+    "@types/k6": "^2.4.1",
+    "typescript": "^5.9.3"
+  }
+}

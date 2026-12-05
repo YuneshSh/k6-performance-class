@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f7f7f5; color: #1d1d1f; }
+header { display: flex; gap: 24px; align-items: center; padding: 12px 24px; background: #7d64ff; color: #fff; }
+header h1 { font-size: 20px; margin: 0 auto 0 0; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; }
+section { background: #fff; border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+form { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+label { display: grid; gap: 4px; font-size: 14px; }
+input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+button { padding: 9px 16px; border: 0; border-radius: 8px; background: #7d64ff; color: #fff; font-size: 15px; cursor: pointer; }
+button:disabled { background: #bbb; cursor: default; }
+#products { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+#products li { border: 1px solid #eee; border-radius: 10px; padding: 12px; display: grid; gap: 6px; }
+#login-error { color: #c62828; }
+#order-status { font-weight: 600; }

@@ -1,0 +1,10 @@
+# k6 PUSHES its metrics to Prometheus (OTLP receiver, see docker-compose.yml).
+# Prometheus PULLS the demo API's own metrics from /metrics every 5 seconds.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: shop-api
+    static_configs:
+      - targets: ["api:3333"]
